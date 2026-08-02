@@ -1,0 +1,20 @@
+{
+  "adapter_type": "LoRA",
+  "base_model": "Qwen/Qwen3-Reranker-0.6B",
+  "base_revision": "e61197ed45024b0ed8a2d74b80b4d909f1255473",
+  "checkpoint": "checkpoint-1235",
+  "hardware": {
+    "gpu": "NVIDIA A40",
+    "gpu_count": 1,
+    "system_ram_gb": 50,
+    "vram_gb": 48
+  },
+  "lora": {
+    "alpha": 32,
+    "dropout": 0.05,
+    "rank": 16,
+    "target_modules": ["q_proj", "k_proj", "v_proj", "o_proj"]
+  },
+  "objective": "listwise LambdaLoss",
+  "source_artifact_revision": "a03ab8f2a8fb74df37e2df4fbf4b6b99d248454f"
+}

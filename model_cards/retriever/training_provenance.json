@@ -1,0 +1,20 @@
+{
+  "adapter_type": "LoRA",
+  "base_model": "Qwen/Qwen3-Embedding-4B",
+  "base_revision": "5cf2132abc99cad020ac570b19d031efec650f2b",
+  "checkpoint": "checkpoint-2000",
+  "hardware": {
+    "gpu": "NVIDIA A40",
+    "gpu_count": 1,
+    "system_ram_gb": 50,
+    "vram_gb": 48
+  },
+  "lora": {
+    "alpha": 32,
+    "dropout": 0.05,
+    "rank": 16,
+    "target_modules": ["q_proj", "k_proj", "v_proj", "o_proj"]
+  },
+  "objective": "false-negative-aware multi-positive InfoNCE",
+  "source_artifact_revision": "1980fe8b2897a1b4d6194360e3ac01056215b43a"
+}

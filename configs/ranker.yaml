@@ -1,0 +1,24 @@
+seed: 20260724
+model:
+  repository: Qwen/Qwen3-Reranker-0.6B
+  revision: e61197ed45024b0ed8a2d74b80b4d909f1255473
+  max_length: 256
+  instruction: "Given an Arabic e-commerce product search query, retrieve the product titles that best match the shopper's intent"
+training:
+  list_batch_size: 32
+  gradient_accumulation_steps: 2
+  learning_rate: 2.0e-5
+  warmup_ratio: 0.05
+  epochs: 1.0
+  scheduler: cosine
+  precision: bf16
+  positives_per_query: 4
+  negatives_per_query: 4
+lora:
+  rank: 16
+  alpha: 32
+  dropout: 0.05
+  target_modules: [q_proj, k_proj, v_proj, o_proj]
+released_adapter:
+  repository: ZakariaAlMoktar/presto-qwen3-reranker-0.6b-arabic-ecommerce
+  checkpoint: checkpoint-1235

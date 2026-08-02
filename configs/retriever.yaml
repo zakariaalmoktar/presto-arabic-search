@@ -1,0 +1,27 @@
+seed: 20260723
+model:
+  repository: Qwen/Qwen3-Embedding-4B
+  revision: 5cf2132abc99cad020ac570b19d031efec650f2b
+  query_prompt: "Instruct: Given an Arabic or mixed-language e-commerce search query, retrieve all catalog products that match the requested product type, brand, model, variant, attributes, and constraints.\nQuery: "
+training:
+  batch_size: 64
+  gradient_accumulation_steps: 1
+  learning_rate: 2.0e-5
+  warmup_steps: 100
+  max_steps: 4000
+  checkpoint_every_steps: 500
+  temperature: 0.05
+  positives_per_query: 4
+  negatives_per_query: 4
+  query_max_length: 64
+  product_max_length: 96
+  precision: bf16
+  gradient_checkpointing: true
+lora:
+  rank: 16
+  alpha: 32
+  dropout: 0.05
+  target_modules: [q_proj, k_proj, v_proj, o_proj]
+released_adapter:
+  repository: ZakariaAlMoktar/presto-qwen3-embedding-4b-arabic-ecommerce
+  checkpoint: checkpoint-2000
